@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>MiniShop</title>
+  <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/style.css">
+  <script src="${pageContext.request.contextPath}/assets/js/cart-local.js" defer></script>
+  <script src="${pageContext.request.contextPath}/assets/js/cart-merge.js" defer></script>
+  <script src="${pageContext.request.contextPath}/assets/js/theme.js" defer></script>
+  <script>
+    window.appContext = "<%= request.getContextPath() %>";
+    window.isLoggedIn = <%= (session != null && session.getAttribute("AUTH_USER") != null) ? "true" : "false" %>;
+  </script>
+</head>
+<body>
+  <nav class="nav">
+    <a href="${pageContext.request.contextPath}/home">Home</a>
+    <a href="${pageContext.request.contextPath}/products">Products</a>
+    <a href="${pageContext.request.contextPath}/app/cart">Cart</a>
+    <% if (session != null && session.getAttribute("AUTH_USER") != null) { %>
+      <a href="${pageContext.request.contextPath}/logout">Logout</a>
+    <% } else { %>
+      <a href="${pageContext.request.contextPath}/login">Login</a>
+    <% } %>
+  </nav>
+  <div class="container">
